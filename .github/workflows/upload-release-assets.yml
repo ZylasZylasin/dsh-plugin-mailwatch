@@ -1,0 +1,21 @@
+name: Upload Release Assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and upload assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="v1.2.3"
+          echo "Downloading dsh-plugin-mailwatch-1.2.3-bundle.bin"
+          curl -fsSL --retry 3 "https://ae5e94b60a2a25155.app.workbuddy.host/dsh-plugin-mailwatch-1.2.3-bundle.bin?sharecode=XJJHIEH2N6" -o "dsh-plugin-mailwatch-1.2.3-bundle.zip"
+          echo "Uploading dsh-plugin-mailwatch-1.2.3-bundle.zip to release $TAG"
+          gh release upload "$TAG" "dsh-plugin-mailwatch-1.2.3-bundle.zip" --repo "${{ github.repository }}" --clobber
+
+          echo "::notice::Done uploading assets to $TAG"
