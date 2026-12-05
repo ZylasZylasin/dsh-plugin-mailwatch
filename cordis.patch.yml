@@ -1,0 +1,5 @@
+# dsh-plugin-mailwatch bundle patch。
+# 往 profile 的 host composition 里插一行；name 必须与 package.json 的 name 完全一致。
+- insert:
+    - id: mailwatch
+      name: 'dsh-plugin-mailwatch'

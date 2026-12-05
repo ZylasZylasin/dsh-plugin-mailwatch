@@ -1,0 +1,76 @@
+{
+  "name": "dsh-plugin-mailwatch",
+  "version": "1.2.3",
+  "description": "DeepSeek Harness 插件：监听 163 收件箱（支持多账号），新邮件到达后在你指定的会话里提醒 AI 收信",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "Zylas (https://github.com/ZylasZylasin)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZylasZylasin/dsh-plugin-mailwatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZylasZylasin/dsh-plugin-mailwatch/issues"
+  },
+  "homepage": "https://github.com/ZylasZylasin/dsh-plugin-mailwatch#readme",
+  "files": [
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.7.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1",
+    "react": "^18.2.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "email",
+    "imap",
+    "163"
+  ],
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-agent": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-brand": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-error": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-scope": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-session": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-settings": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-system-prompt": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-user-approval": "^0.2.2-rc.3",
+    "@deepseek-ai/dsh-util-values": "^0.2.2-rc.3",
+    "@deepseek-ai/schemastery": "^3.19.0"
+  }
+}

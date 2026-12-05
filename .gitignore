@@ -1,0 +1,10 @@
+node_modules/
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+
+# 本地运行产生的状态（含邮箱地址与游标）
+.dsh/
+state.json
+mailwatch/
