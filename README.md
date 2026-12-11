@@ -1,5 +1,10 @@
 # dsh-plugin-mailwatch
 
+<p align="center"><img src="docs/images/mailwatch-settings.webp" width="860" alt="邮件值守：多账号独立连接与提醒目标"><br><sub>邮件值守：多账号独立连接与提醒目标</sub></p>
+
+<p align="center"><img src="docs/images/mailwatch-priority.webp" width="860" alt="优先级判定与监听开关"><br><sub>优先级判定与监听开关</sub></p>
+
+
 DeepSeek Harness 插件：**监听 163 收件箱，新邮件到达后在你选定的会话里提醒 AI 收信。**
 
 只读。不发信、不删信、不自动改已读。只对你选的那一个会话说话。支持多账号，每个账号独立连接、独立提醒。
